@@ -1,124 +1,99 @@
-Parking Services & Reservation Management System
+# Parking & Reservation Management System
 
-A C-based desktop application for managing parking-related transport services, reservations, and service assignments, developed with GTK 2. The repository also includes a Python notebook exploring linear programming and sensitivity analysis for operational decision-making.
+**A desktop application developed in C and GTK 2 for managing transport services, parking-related information, and reservations.**
 
-📌 Project Overview
+This repository also includes an academic project on **Linear Programming and Sensitivity Analysis**, implemented in Python using SciPy.
 
-This repository brings together two academic projects:
+---
 
-1. Parking Services & Reservation Management
+## 📌 Project Overview
 
-A graphical desktop application designed to manage transport services and reservation-related operations.
+The repository brings together two technical projects:
 
-Main functionalities identified in the source code:
+### 1. Parking & Reservation Management Application
 
-User registration and login interface.
+A graphical desktop application designed to organize transport services and reservation operations.
 
-Transport service management.
+**Key Features**
 
-Add, search, display, modify, and delete services.
+- User interface for application access.
+- Transport service management.
+- Add, search, modify, and delete service records.
+- Reservation management.
+- Reservation search and modification.
+- Service and reservation assignment.
+- Management of parking and seat information.
+- Local data persistence using text files.
 
-Management of transport types and service categories.
+### 2. Linear Programming & Sensitivity Analysis
 
-Seat and vehicle registration information.
+A Python-based study focused on solving optimization problems and evaluating the impact of resource and price variations on optimal decisions.
 
-Reservation operations and quick reservation interface.
+**Key Topics**
 
-Reservation-to-service assignment.
+- Mathematical formulation of linear programming problems.
+- Objective functions and resource constraints.
+- Numerical optimization using `scipy.optimize.linprog`.
+- Optimal production planning.
+- Identification of active constraints.
+- Marginal costs and shadow prices.
+- Sensitivity analysis of selling prices.
+- Sensitivity analysis of raw material availability.
+- Graphical analysis of optimization results.
 
-File-based data storage using text files.
+---
 
-2. Linear Programming & Sensitivity Analysis
+## 🛠️ Technologies & Tools
 
-A Python Jupyter Notebook dedicated to solving optimization problems and studying how changes in available resources and economic parameters affect optimal decisions.
+| Category | Technologies |
+|---|---|
+| Programming Language | C |
+| Graphical Interface | GTK 2 |
+| Interface Design | Glade |
+| Build System | GNU Autotools |
+| Compiler | GCC |
+| Scientific Computing | Python, NumPy |
+| Optimization | SciPy |
+| Data Visualization | Matplotlib |
+| Interactive Environment | Jupyter Notebook |
 
-Topics covered:
+---
 
-Linear programming formulation.
+## 🏗️ Application Architecture
 
-Objective functions and constraints.
+The desktop application follows a modular C structure, separating the graphical interface, event callbacks, and business operations.
 
-Optimization using the Simplex-based HiGHS solver.
-
-Optimal production and resource allocation.
-
-Sensitivity analysis on product selling prices.
-
-Sensitivity analysis on raw material availability.
-
-Shadow prices and resource constraints.
-
-Graphical representation of optimization results.
-
-🛠️ Technologies Used
-
-Technology
-
-Purpose
-
-C
-
-Application development
-
-GTK 2
-
-Graphical user interface
-
-Glade
-
-GUI interface design
-
-GNU Autotools
-
-Build configuration
-
-GCC
-
-C compilation
-
-Python
-
-Optimization and numerical analysis
-
-Jupyter Notebook
-
-Interactive analysis
-
-NumPy
-
-Numerical computations
-
-SciPy
-
-Linear programming solver
-
-Matplotlib
-
-Data visualization
-
-🏗️ Application Architecture
-
+```mermaid
 flowchart TD
     A[Desktop Application] --> B[GTK 2 Interface]
-    B --> C[Authentication]
-    B --> D[Service Management]
-    B --> E[Reservation Management]
-    B --> F[Service Assignment]
+    B --> C[User Interface]
+    B --> D[Event Callbacks]
+    D --> E[Service Management]
+    D --> F[Reservation Management]
+    E --> G[File Storage]
+    F --> G
+    G --> H[Text Files]
+```
 
-    D --> G[Service Operations]
-    E --> H[Reservation Operations]
+### Optimization Workflow
 
-    G --> I[(Text File Storage)]
-    H --> I
-    F --> I
+```mermaid
+flowchart TD
+    A[Optimization Problem] --> B[Mathematical Modeling]
+    B --> C[Objective Function]
+    B --> D[Resource Constraints]
+    C --> E[Python and SciPy]
+    D --> E
+    E --> F[Optimal Solution]
+    F --> G[Sensitivity Analysis]
+    G --> H[Results and Visualizations]
+```
 
-    J[Python Jupyter Notebook] --> K[Linear Programming]
-    K --> L[Optimization with SciPy]
-    L --> M[Sensitivity Analysis]
-    M --> N[Matplotlib Visualizations]
+---
 
-📂 Project Structure
+## 📂 Project Structure
 
+```text
 My-first-project/
 │
 ├── src/
@@ -139,183 +114,93 @@ My-first-project/
 │   └── Accées_Rapide.txt
 │
 ├── k/
-│   └── Legacy application files
+│   └── Legacy project files
 │
-├── TP_Programmation_linéaire_sensibilité.ipynb
+├── TP_Programmation_lin...
+│   └── Linear Programming Notebook
+│
 ├── configure
 ├── configure.in
 ├── Makefile.am
 ├── autogen.sh
 └── README.md
+```
 
-⚙️ Installation & Setup
+---
 
-Part 1 – Desktop Application (C / GTK 2)
+## 📊 Linear Programming Case Study
 
-Prerequisites
+The notebook includes a production optimization problem involving two products and three resource constraints.
 
-The application requires a compatible Linux environment with:
+The objective is to maximize revenue:
 
-GCC
-
-GTK 2 development libraries
-
-GLib development libraries
-
-GNU Make
-
-Autoconf and Automake
-
-pkg-config
-
-On Debian/Ubuntu, install the required packages:
-
-sudo apt update
-
-sudo apt install build-essential \
-    libgtk2.0-dev \
-    libglib2.0-dev \
-    pkg-config \
-    autoconf \
-    automake \
-    libtool \
-    gettext
-
-Build the application
-
-Clone the repository:
-
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-
-Navigate to the project directory:
-
-cd YOUR_REPOSITORY
-
-Generate the build configuration if necessary:
-
-./autogen.sh
-
-Configure and compile:
-
-./configure
-make
-
-Note: The repository contains legacy Autotools configuration files. Depending on the Linux distribution and installed tool versions, the build configuration may require adjustments before compilation.
-
-Part 2 – Python Optimization Notebook
-
-Prerequisites
-
-Python 3
-
-Jupyter Notebook
-
-NumPy
-
-SciPy
-
-Matplotlib
-
-Install the dependencies:
-
-pip install numpy scipy matplotlib jupyter
-
-Launch Jupyter Notebook:
-
-jupyter notebook
-
-Open:
-
-TP_Programmation_linéaire_sensibilité.ipynb
-
-Run the notebook cells to explore the optimization models and sensitivity analysis.
-
-📊 Linear Programming Methodology
-
-The notebook uses the scipy.optimize.linprog() function to solve constrained optimization problems.
-
-A general maximization problem can be expressed as:
-
-[
-\max Z = c_1x_1+c_2x_2
-]
+\[
+\max Z = 1200x_1 + 1000x_2
+\]
 
 Subject to:
 
-[
-Ax \leq b
-]
+\[
+10x_1 + 5x_2 \leq 200
+\]
 
-[
+\[
+2x_1 + 3x_2 \leq 60
+\]
+
+\[
+x_1 \leq 34
+\]
+
+\[
 x_1,x_2 \geq 0
-]
+\]
 
-Since linprog() minimizes by default, the objective coefficients are negated to solve maximization problems.
+The study uses Python and SciPy to calculate the optimal solution and investigate how changes in selling prices and available resources influence production decisions.
 
-The notebook explores the effects of changing:
+The notebook also includes graphical interpretations of sensitivity analysis.
 
-Product selling prices.
+---
 
-Raw material availability.
+## 💾 Data Management
 
-Water resource availability.
+The C application uses text files for local data storage.
 
-Available labor hours.
+| File | Purpose |
+|---|---|
+| `services.txt` | Transport service records |
+| `utilisateurs.txt` | User information |
+| `Affectation.txt` | Assignment information |
+| `Accées_Rapide.txt` | Quick reservation information |
 
-Production constraints.
+---
 
-Results are analyzed using optimal decision variables, objective values, constraint slacks, and graphical representations.
+## 🎯 Skills Demonstrated
 
-🔍 Data Storage
+- C programming and modular software development.
+- Graphical user interface development with GTK.
+- Event-driven programming.
+- File handling and data management.
+- Application logic and CRUD operations.
+- Mathematical modeling and optimization.
+- Numerical analysis with Python and SciPy.
+- Sensitivity analysis and data visualization.
 
-The desktop application uses local text files for storing application information, including:
+---
 
-services.txt – Transport service information.
+## 🔮 Future Improvements
 
-utilisateurs.txt – User-related information.
+- Modernize the graphical interface using GTK 3 or GTK 4.
+- Replace text-file storage with a relational database.
+- Improve authentication and data validation.
+- Refactor the application into clearer software modules.
+- Add automated testing.
+- Extend optimization scenarios and analytical visualizations.
 
-Affectation.txt – Assignment records.
+---
 
-Accées_Rapide.txt – Quick reservation records.
+## 🎓 Academic Project
 
-The current implementation uses file-based storage rather than a relational database.
+This work combines desktop software development and operational research, providing practical experience in C programming, graphical interface design, data management, mathematical optimization, and scientific computing.
 
-🚧 Current Limitations
-
-The desktop application relies on the legacy GTK 2 toolkit.
-
-Data persistence is based on text files.
-
-The repository does not currently provide a documented automated test suite.
-
-The build configuration may require maintenance on modern Linux systems.
-
-The notebook uses predefined optimization scenarios and assumptions.
-
-🔮 Future Improvements
-
-Modernize the graphical interface.
-
-Migrate from GTK 2 to GTK 3 or GTK 4.
-
-Introduce a relational database such as MySQL or PostgreSQL.
-
-Improve authentication and credential protection.
-
-Add input validation and error handling.
-
-Separate application logic from interface callbacks.
-
-Add automated tests.
-
-Extend optimization models with additional constraints and scenarios.
-
-Improve visualization and reporting of sensitivity analysis.
-
-🎓 Academic Context
-
-This repository contains practical work combining desktop application development in C, graphical interface programming, reservation management, and mathematical optimization.
-
-It demonstrates the application of software engineering concepts alongside operational research techniques.
-
-Developed as an academic project.
+**Developed as part of an engineering academic project.**
