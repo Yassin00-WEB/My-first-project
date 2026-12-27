@@ -1,4 +1,3 @@
-[README (1).md](https://github.com/user-attachments/files/36898443/README.1.md)
 # Parking Services & Reservation Management System
 
 A C-based desktop application for managing parking-related transport services, reservations, and service assignments, developed using GTK 2.
